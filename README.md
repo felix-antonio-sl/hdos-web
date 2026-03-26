@@ -42,8 +42,10 @@ HODOM Tele es un prototipo de módulo de teleatención médica diseñado para in
 
 | Ruta | Descripción |
 |------|-------------|
-| `/` | Panel General (Dashboard) |
-| `/censo` | Censo de Pacientes |
+| `/` | Panel Command Center (Dashboard) |
+| `/censo` | Censo de Pacientes (lista) |
+| `/censo/board` | Censo Vista Board (Kanban) |
+| `/rutas` | Módulo de Rutas y Georreferenciación |
 | `/telecontrol` | Centro de Telecontrol |
 | `/telecontrol/sesion/:pacienteId` | Sesión de Teleatención |
 | `/paciente/:id` | Detalle de Paciente |
@@ -81,11 +83,13 @@ npm run preview
 ## Datos Mockeados
 
 Todo el sistema usa datos locales simulados:
-- 5 pacientes con episodios HODOM
-- 2 profesionales
+- 8 pacientes con episodios HODOM, localizaciones geográficas y estados de board
+- 3 profesionales
+- 3 unidades móviles (urbana, periurbana, rural) con métricas operacionales
 - Sesiones de teleatención en diferentes estados
 - Alertas del sistema
 - Consentimientos en diferentes estados
+- 8 localidades de la región de Ñuble con coordenadas
 
 Los datos son estáticos y no persisten entre recargas.
 
@@ -106,6 +110,28 @@ El diseño sigue los principios de:
 - Imprimible cuando necesario
 - Contextohospitalario chileno real (RUT, episodios HODOM, etc.)
 
+## Funcionalidades Operacionales
+
+### Census Board (Kanban)
+- Vista de tablero Kanban con columnas: Ingreso Pendiente, Hospitalizados Estables, En Alerta, Telecontrol Hoy, Alta Probable
+- Tarjetas de paciente ricas con nombre, RUT, episodio, diagnóstico, riesgo, modalidad de seguimiento
+- Drag & drop entre columnas para cambiar estado de pacientes
+- Indicadores visuales de riesgo (bajo, medio, alto, crítico)
+
+### Módulo de Rutas
+- Planificación de 3 macrozonas: Urbana, Periurbana, Rural
+- Drag & drop de pacientes a vehículos
+- Métricas operacionales por ruta: visitas estimadas, km, duración, carga de urgencia
+- Vista de mapa SVG con georreferenciación simulada
+- Localidades: San Carlos, San Nicolás, Ñiquén, San Gregorio, Cachapoal, San Fabián, Coihueco, Bulnes
+
+### Command Center Dashboard
+- Vista unificada de estado operativo
+- Census por etapas con contadores
+- Estado de rutas y asignación de pacientes
+- Pacientes en alerta críticos
+- Quick actions para acceso rápido
+
 ## Limitaciones del Demo
 
 - No hay backend real - todas las interacciones son simuladas
@@ -113,6 +139,7 @@ El diseño sigue los principios de:
 - No hay persistencia de datos
 - No hay autenticación real
 - No cumple con requisitos regulatorios reales
+- Mapa SVG es demostrativo, no usa API de mapas externa
 
 ## Licencia
 

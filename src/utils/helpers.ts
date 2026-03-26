@@ -75,3 +75,74 @@ export function getTipoEpisodioLabel(tipo: string): { text: string; color: strin
 export function classNames(...classes: (string | boolean | undefined | null)[]): string {
   return classes.filter(Boolean).join(' ');
 }
+
+export function getBoardStageLabel(stage: string): { text: string; color: string; bgColor: string } {
+  switch (stage) {
+    case 'ingreso_pendiente':
+      return { text: 'Ingreso Pendiente', color: '#94a3b8', bgColor: 'rgba(148, 163, 184, 0.15)' };
+    case 'estable':
+      return { text: 'Estables', color: '#059669', bgColor: 'rgba(5, 150, 105, 0.15)' };
+    case 'en_alerta':
+      return { text: 'En Alerta', color: '#dc2626', bgColor: 'rgba(220, 38, 38, 0.15)' };
+    case 'telecontrol_hoy':
+      return { text: 'Telecontrol Hoy', color: '#1a56a8', bgColor: 'rgba(26, 86, 168, 0.15)' };
+    case 'alta_probable':
+      return { text: 'Alta Probable', color: '#d97706', bgColor: 'rgba(217, 119, 6, 0.15)' };
+    default:
+      return { text: stage, color: '#64748b', bgColor: 'rgba(100, 116, 139, 0.15)' };
+  }
+}
+
+export function getRiesgoLabel(riesgo: string): { text: string; color: string } {
+  switch (riesgo) {
+    case 'bajo':
+      return { text: 'Riesgo Bajo', color: 'var(--success)' };
+    case 'medio':
+      return { text: 'Riesgo Medio', color: 'var(--warning)' };
+    case 'alto':
+      return { text: 'Riesgo Alto', color: 'var(--accent)' };
+    case 'critico':
+      return { text: 'Riesgo Crítico', color: 'var(--danger)' };
+    default:
+      return { text: 'Sin clasificar', color: 'var(--text-muted)' };
+  }
+}
+
+export function getModalidadLabel(modalidad: string): { text: string; color: string } {
+  switch (modalidad) {
+    case 'presencial':
+      return { text: 'Presencial', color: 'var(--primary)' };
+    case 'telecontrol':
+      return { text: 'Telecontrol', color: 'var(--info)' };
+    case 'mixto':
+      return { text: 'Mixto', color: 'var(--secondary)' };
+    default:
+      return { text: modalidad, color: 'var(--text-muted)' };
+  }
+}
+
+export function getUrgenciaLabel(urgencia: string): { text: string; color: string } {
+  switch (urgencia) {
+    case 'programada':
+      return { text: 'Programada', color: 'var(--info)' };
+    case 'urgente':
+      return { text: 'Urgente', color: 'var(--danger)' };
+    case 'diferible':
+      return { text: 'Diferible', color: 'var(--text-muted)' };
+    default:
+      return { text: urgencia, color: 'var(--text-muted)' };
+  }
+}
+
+export function getMacroZonaLabel(zona: string): { text: string; color: string } {
+  switch (zona) {
+    case 'urbana':
+      return { text: 'Urbana', color: '#1a56a8' };
+    case 'periurbana':
+      return { text: 'Periurbana', color: '#059669' };
+    case 'rural':
+      return { text: 'Rural', color: '#d97706' };
+    default:
+      return { text: zona, color: 'var(--text-muted)' };
+  }
+}

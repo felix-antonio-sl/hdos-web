@@ -1,3 +1,20 @@
+export type BoardStage = 'ingreso_pendiente' | 'estable' | 'en_alerta' | 'telecontrol_hoy' | 'alta_probable';
+export type ModalidadSeguimiento = 'presencial' | 'telecontrol' | 'mixto';
+export type RiesgoLevel = 'bajo' | 'medio' | 'alto' | 'critico';
+export type MacroZona = 'urbana' | 'periurbana' | 'rural';
+
+export interface Localidad {
+  nombre: string;
+  coordenadas: { lat: number; lng: number };
+  zona: MacroZona;
+}
+
+export interface Domicilio {
+  direccion: string;
+  localidad: string;
+  coordenadas: { lat: number; lng: number };
+}
+
 export interface Paciente {
   id: string;
   nombre: string;
@@ -5,6 +22,22 @@ export interface Paciente {
   fechaNacimiento: string;
   episodios: Episodio[];
   consentimiento: Consentimiento;
+  domicilio?: Domicilio;
+  telefono?: string;
+  diagnosticoResumido?: string;
+  riesgo?: RiesgoLevel;
+  modalidadSeguimiento?: ModalidadSeguimiento;
+  profesionalResponsable?: string;
+  ultimaAtencion?: string;
+  nextAction?: string;
+  boardStage?: BoardStage;
+  routeAssignment?: {
+    macroZona?: MacroZona;
+    orden?: number;
+    assigned?: boolean;
+  };
+  urgencia?: 'programada' | 'urgente' | 'diferible';
+  timeWindow?: { inicio: string; fin: string };
 }
 
 export interface Episodio {
@@ -14,6 +47,7 @@ export interface Episodio {
   tipo: 'urgencia' | 'hospitalizado' | 'ambulatorio';
   estado: 'activo' | 'alta' | 'derivado';
   motivoConsulta: string;
+  diagnostico?: string;
 }
 
 export interface Consentimiento {
@@ -99,4 +133,23 @@ export interface NetworkState {
   quality: ConnectionQuality;
   latency: number;
   packetLoss: number;
+}
+
+export interface RouteMetrics {
+  visitasEstimadas: number;
+  kmRecorrido: number;
+  duracionMinutos: number;
+  urgenciaLoad: number;
+  timeWindow: { inicio: string; fin: string };
+}
+
+export interface RouteVehicle {
+  id: string;
+  nombre: string;
+  macroZona: MacroZona;
+  conductor: string;
+  vehiculo: string;
+  metricas: RouteMetrics;
+  pacientes: string[];
+  color: string;
 }
