@@ -1,0 +1,155 @@
+.interconsulta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card .card-body {
+  padding: 16px;
+}
+
+.info-content {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.info-content svg {
+  flex-shrink: 0;
+  color: var(--info);
+}
+
+.info-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.profesionales-card h3,
+.motivo-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.profesionales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profesional-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.profesional-item:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.profesional-item.selected {
+  background: rgba(26, 86, 168, 0.08);
+  border-color: var(--primary);
+}
+
+.prof-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--secondary) 0%, #10b981 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.prof-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.prof-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.prof-role {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.profesional-item.selected svg {
+  color: var(--primary);
+}
+
+.motivo-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+}
+
+.motivo-card textarea:focus {
+  border-color: var(--primary);
+}
+
+.interconsulta-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.interconsulta-actions .btn {
+  flex: 1;
+}
+
+.interconsulta-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  gap: 16px;
+}
+
+.interconsulta-success .success-icon {
+  width: 80px;
+  height: 80px;
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.interconsulta-success h2 {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.interconsulta-success p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}

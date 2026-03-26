@@ -1,0 +1,22 @@
+{
+  "name": "HODOM Tele",
+  "short_name": "HODOM Tele",
+  "description": "Sistema de Teleatención - Hospital de San Carlos",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1a56a8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

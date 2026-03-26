@@ -1,0 +1,36 @@
+.network-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.network-indicator.compact {
+  gap: 0;
+}
+
+.network-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.network-bar {
+  width: 4px;
+  border-radius: 1px;
+  transition: background-color 0.3s ease;
+}
+
+.network-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.network-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.network-latency {
+  font-size: 10px;
+  color: var(--text-muted);
+}

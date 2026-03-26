@@ -1,0 +1,17 @@
+services:
+  hdos-web:
+    build: .
+    container_name: hdos-web
+    restart: unless-stopped
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.hdos.rule=Host(`hdos.sanixai.com`)"
+      - "traefik.http.routers.hdos.entrypoints=websecure"
+      - "traefik.http.routers.hdos.tls.certresolver=myresolver"
+      - "traefik.http.services.hdos.loadbalancer.server.port=5173"
+
+networks:
+  web:
+    external: true

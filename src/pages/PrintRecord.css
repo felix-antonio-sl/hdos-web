@@ -1,0 +1,237 @@
+.print-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 16px;
+}
+
+.print-record {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  background: white;
+  color: black;
+}
+
+.print-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #1a56a8;
+  margin-bottom: 24px;
+}
+
+.print-logo {
+  flex-shrink: 0;
+}
+
+.print-title h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a56a8;
+  margin: 0;
+}
+
+.print-title h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin: 4px 0;
+}
+
+.print-title p {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.print-date {
+  text-align: right;
+  font-size: 12px;
+  color: #666;
+}
+
+.print-date p {
+  margin: 2px 0;
+}
+
+.print-section {
+  margin-bottom: 24px;
+}
+
+.print-section h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a56a8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 12px;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.print-table tr {
+  border-bottom: 1px solid #eee;
+}
+
+.print-table td {
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.print-table td.label {
+  font-weight: 600;
+  color: #666;
+  width: 40%;
+}
+
+.print-table td:last-child {
+  color: #333;
+}
+
+.consent-status {
+  background: #f0f9ff;
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 3px solid #22c55e;
+}
+
+.consent-badge {
+  display: inline-block;
+  background: #22c55e;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.consent-status p {
+  font-size: 12px;
+  color: #333;
+  margin: 0;
+}
+
+.clinical-note {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.note-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.note-line,
+.note-content {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  min-height: 24px;
+  padding: 8px;
+  background: #fafafa;
+}
+
+.impression-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.impression-line {
+  border-bottom: 1px solid #333;
+  min-height: 40px;
+}
+
+.print-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #ddd;
+}
+
+.signature-box {
+  width: 45%;
+  text-align: center;
+}
+
+.signature-box p {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.signature-line {
+  border-bottom: 1px solid #333;
+  min-height: 60px;
+}
+
+.print-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #ddd;
+}
+
+.print-actions button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.print-actions button:first-child {
+  background: #1a56a8;
+  color: white;
+  border: none;
+}
+
+.print-actions button:first-child:hover {
+  background: #144a8a;
+}
+
+.print-actions button:last-child {
+  background: white;
+  color: #666;
+  border: 1px solid #ddd;
+}
+
+.print-actions button:last-child:hover {
+  background: #f5f5f5;
+}
+
+@media print {
+  .print-record {
+    padding: 0;
+    max-width: 100%;
+  }
+  
+  .print-actions {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+  }
+}

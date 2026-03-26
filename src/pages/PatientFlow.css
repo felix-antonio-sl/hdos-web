@@ -1,0 +1,379 @@
+.patient-flow {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-primary);
+}
+
+.patient-flow.error-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-content {
+  text-align: center;
+  padding: 24px;
+}
+
+.error-content h1 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.error-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.permissions-view,
+.waiting-view,
+.session-view,
+.post-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.permissions-header {
+  text-align: center;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+.hospital-logo {
+  margin-bottom: 12px;
+}
+
+.permissions-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.hospital-name {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.permissions-content {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.patient-info-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.patient-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.patient-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-details .patient-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.patient-details .patient-rut {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.permissions-list h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.permission-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.permission-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.permission-icon.camera {
+  background: rgba(26, 86, 168, 0.1);
+  color: var(--primary);
+}
+
+.permission-icon.microphone {
+  background: rgba(5, 150, 105, 0.1);
+  color: var(--secondary);
+}
+
+.permission-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.permission-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.permission-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.consent-reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--success);
+}
+
+.permissions-actions {
+  padding: 16px 24px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-primary);
+}
+
+.waiting-view {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.waiting-animation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.waiting-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.waiting-view h2 {
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.waiting-view p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.session-view {
+  background: #111;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.session-header-patient {
+  padding: 16px;
+  background: rgba(0,0,0,0.6);
+}
+
+.session-info-patient {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.session-title {
+  color: white;
+  font-weight: 600;
+}
+
+.video-area-patient {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-main-patient {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.video-avatar-doctor {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 32px;
+}
+
+.doctor-name {
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.self-video-patient {
+  position: absolute;
+  bottom: 100px;
+  right: 16px;
+}
+
+.self-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--secondary) 0%, #10b981 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  border: 2px solid white;
+}
+
+.session-controls-patient {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(0,0,0,0.8);
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+.session-controls-patient .control-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.session-controls-patient .control-btn.active {
+  background: var(--primary);
+}
+
+.session-controls-patient .control-btn.end {
+  background: var(--danger);
+}
+
+.post-view {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.post-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.post-content .success-icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.post-content h2 {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.post-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.post-hint {
+  font-style: italic;
+}
+
+.post-actions {
+  width: 100%;
+  max-width: 320px;
+}
