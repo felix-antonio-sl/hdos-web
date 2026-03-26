@@ -2,6 +2,15 @@ export type BoardStage = 'ingreso_pendiente' | 'estable' | 'en_alerta' | 'teleco
 export type ModalidadSeguimiento = 'presencial' | 'telecontrol' | 'mixto';
 export type RiesgoLevel = 'bajo' | 'medio' | 'alto' | 'critico';
 export type MacroZona = 'urbana' | 'periurbana' | 'rural';
+export type TipoTurno = 'manana' | 'tarde' | 'noche' | ' cuarto';
+export type EstadoIngreso = 'pendiente' | 'en_evaluacion' | 'aprobado' | 'rechazado';
+export type EstadoAlta = 'solicitada' | 'en_evaluacion' | 'aprobada' | 'contrarreferida';
+export type NivelEscalamiento = '1' | '2' | '3' | '4';
+export type TipoEscalamiento = 'clinico' | 'logistico' | 'tecnico' | 'administrativo';
+export type EstadoEscalamiento = 'abierto' | 'en_proceso' | 'resuelto' | 'cerrado';
+export type TipoRecurso = 'equipo' | 'insumo' | 'vehiculo' | 'oxigeno' | 'medicamento';
+export type EstadoRecurso = 'disponible' | 'en_uso' | 'mantenimiento' | 'agotado';
+export type CategoriaProtocolo = 'ingreso' | 'telecontrol' | 'alta' | 'emergencia' | 'protocolo_general';
 
 export interface Localidad {
   nombre: string;
@@ -152,4 +161,131 @@ export interface RouteVehicle {
   metricas: RouteMetrics;
   pacientes: string[];
   color: string;
+}
+
+export interface Turno {
+  id: string;
+  profesionalId: string;
+  fecha: string;
+  tipo: TipoTurno;
+  horaInicio: string;
+  horaFin: string;
+  macroZona?: MacroZona;
+  observaciones?: string;
+}
+
+export interface RolEquipo {
+  id: string;
+  profesional: Profesional;
+  rol: 'medico_responsable' | 'enfermera' | 'regulador' | 'conductor' | 'tecnico';
+  turnoActual?: Turno;
+  disponibilidad: 'disponible' | 'en_servicio' | 'descanso' | 'ausente';
+}
+
+export interface SolicitudIngreso {
+  id: string;
+  pacienteId?: string;
+  nombrePaciente: string;
+  rutPaciente: string;
+  fechaSolicitud: string;
+  tipo: 'nuevo' | 'reingreso' | 'transferencia';
+  origen: 'urgencia' | 'ambulatorio' | 'hospitalizado' | 'derivacion';
+  motivoConsulta: string;
+  diagnosticoPresuntivo: string;
+  criteriosClinicos: string[];
+  criteriosExcluyentes?: string[];
+  criteriosAdministrativos: string[];
+  scoreElegibilidad: number;
+  estado: EstadoIngreso;
+  evaluador?: string;
+  fechaEvaluacion?: string;
+  observaciones?: string;
+  cuposDisponibles: number;
+}
+
+export interface SolicitudAlta {
+  id: string;
+  pacienteId: string;
+  pacienteNombre: string;
+  rutPaciente: string;
+  fechaSolicitud: string;
+  tipo: 'alta_medica' | 'alta_voluntaria' | 'contrarreferencia' | 'derivacion';
+  destino: 'domicilio' | 'APS' | 'nivel_secundario' | 'nivel_terciario';
+  motivo: string;
+  resumenClinico: string;
+  medicacionAlta?: string;
+  controlesPendientes: string[];
+  estado: EstadoAlta;
+  evaluador?: string;
+  fechaEvaluacion?: string;
+  observaciones?: string;
+}
+
+export interface BriefingItem {
+  id: string;
+  tipo: 'alerta' | 'cambio' | 'informacion' | 'recordatorio' | 'estadistica';
+  categoria: 'censo' | 'rutas' | 'telecontrol' | 'equipamiento' | 'personal' | 'general';
+  titulo: string;
+  descripcion: string;
+  detalle?: string;
+  prioridad: 'alta' | 'media' | 'baja';
+  hora?: string;
+  responsable?: string;
+}
+
+export interface Escalamiento {
+  id: string;
+  pacienteId?: string;
+  tipo: TipoEscalamiento;
+  nivel: NivelEscalamiento;
+  titulo: string;
+  descripcion: string;
+  estado: EstadoEscalamiento;
+  fechaCreacion: string;
+  fechaActualizacion?: string;
+  creador: string;
+  asignadoA?: string;
+  resolucion?: string;
+  pacienteNombre?: string;
+}
+
+export interface Recurso {
+  id: string;
+  nombre: string;
+  tipo: TipoRecurso;
+  cantidadTotal: number;
+  cantidadDisponible: number;
+  estado: EstadoRecurso;
+  ubicacion?: string;
+  ultimoMantimiento?: string;
+  proximoMantimiento?: string;
+  observaciones?: string;
+}
+
+export interface Indicador {
+  id: string;
+  nombre: string;
+  categoria: 'actividad' | 'calidad' | 'tiempo' | 'recursos' | 'satisfaccion';
+  descripcion: string;
+  valorActual: number;
+  valorAnterior?: number;
+  unidad: string;
+  meta?: number;
+  tendencia: 'subiendo' | 'bajando' | 'estable';
+  periodo: string;
+  color?: string;
+}
+
+export interface Protocolo {
+  id: string;
+  codigo: string;
+  nombre: string;
+  categoria: CategoriaProtocolo;
+  version: string;
+  fechaActualizacion: string;
+  responsable: string;
+  descripcion: string;
+  contenido: string;
+  palabrasClave: string[];
+  activo: boolean;
 }

@@ -1,4 +1,4 @@
-# HODOM Tele - Sistema de Teleatención
+# HODOM OS - Sistema de Hospitalización Domiciliaria
 
 Hospital de San Carlos, Región de Ñuble, Chile.
 
@@ -6,62 +6,58 @@ Hospital de San Carlos, Región de Ñuble, Chile.
 
 ## Descripción
 
-HODOM Tele es un prototipo de módulo de teleatención médica diseñado para integrarse en el ecosistema HODOM OS (Capa Operativa Digital Hospitalaria). Este demo simula una experiencia completa de teleconsulta médica con enfoque mobile-first.
+HODOM OS es un prototipo expandido de sistema de comando operativo para hospitalización domiciliaria. Este demo simula una experiencia completa de gestión de pacientes con enfoque mobile-first pero fortale desktop para demostración.
 
-## Funcionalidades Simuladas
+El sistema incluye funcionalidades de teleatención, gestión de rutas, censos operativos, regulación clínica, y administración de recursos hospitalarios.
 
-### Flujo Profesional
-- **Panel General**: Vista general con estadísticas, alertas y accesos rápidos
-- **Censo de Pacientes**: Lista de pacientes activos con estado de consentimiento
-- **Telecontrol**: Centro de control de teleatención con sesiones activas y en espera
-- **Sesión de Teleatención**: Videollamada simulada con:
-  - Indicador de calidad de red (simulada)
-  - Timer de sesión
-  - Chat en tiempo real
-  - Notas clínicas
-  - Degradación visual según calidad de conexión
-- **Post-Sesión**: Formulario de registro clínico (subjetivo, objetivo, plan)
-- **Vista de Impresión**: Resumen printable del encuentro
+## Módulos HODOM OS
 
-### Flujo Paciente/Cuidador
-- **Pantalla de Permisos**: Solicitud de cámara y micrófono
-- **Sala de Espera**: Animación de conexión
-- **Sesión Activa**: Vista simplificada del paciente
-- **Post-Sesión**: Pantalla de confirmación
+### Módulos Operacionales (Núcleo)
 
-### Interconsulta Profesional
-- Solicitud rápida entre profesionales
+| Módulo | Ruta | Descripción |
+|--------|------|-------------|
+| **Panel General** | `/` | Command Center con estadísticas, alertas y accesos rápidos |
+| **Censo / Kanban** | `/censo` y `/censo/board` | Vista de pacientes activos, tablero Kanban con drag & drop |
+| **Telecontrol** | `/telecontrol` | Centro de teleatención con sesiones activas/en espera |
+| **Sesión Telecontrol** | `/telecontrol/sesion/:pacienteId` | Videollamada simulada con chat, notas, indicador de red |
+| **Rutas y Georreferenciación** | `/rutas` | Planificación de rutas por macrozonas (urbana/periurbana/rural) |
 
-### Consentimiento y Auditabilidad
-- Estados de consentimiento: Otorgado, Pendiente, Rechazado, Revocado
-- Trazas de consentimiento en UI
-- Metodos: Digital, Presencial, Telefónico
-- Versionado de documentos de consentimiento
+### Módulos Clínicos
 
-## Rutas Disponibles
+| Módulo | Ruta | Descripción |
+|--------|------|-------------|
+| **Ingreso / Elegibilidad** | `/ingreso` | Evaluación de criterios de ingreso, score de elegibilidad |
+| **Alta / Contrarreferencia** | `/alta` | Solicitudes de alta médica, contrarreferencia APS |
+| **Regulación Clínica** | `/regulacion` | Derivaciones, interconsultas, enlace APS |
+| **Registro Móvil** | `/registro` | Registro clínico en terreno (signos vitales, notas, medicación) |
+| **Protocolos / Cartera Clínica** | `/protocolos` | Biblioteca de protocolos clínicos y criterios |
+
+### Módulos de Soporte Operacional
+
+| Módulo | Ruta | Descripción |
+|--------|------|-------------|
+| **Briefing Matinal** | `/briefing` | Resumen diario de operaciones, alertas, cambios |
+| **Escalamiento / Alertas** | `/escalamiento` | Sistema de escalamiento por niveles, gestión de casos |
+| **Equipo / Roles / Turnos** | `/equipo` | Personal en servicio, turnos, disponibilidad |
+| **Recursos / Equipamiento** | `/recursos` | Inventario de equipos, insumos, vehículos, oxígeno |
+| **Indicadores / KPIs** | `/indicadores` | Panel de indicadores de actividad, calidad y tiempo |
+
+### Vistas de Paciente
 
 | Ruta | Descripción |
 |------|-------------|
-| `/` | Panel Command Center (Dashboard) |
-| `/censo` | Censo de Pacientes (lista) |
-| `/censo/board` | Censo Vista Board (Kanban) |
-| `/rutas` | Módulo de Rutas y Georreferenciación |
-| `/telecontrol` | Centro de Telecontrol |
-| `/telecontrol/sesion/:pacienteId` | Sesión de Teleatención |
-| `/paciente/:id` | Detalle de Paciente |
-| `/paciente/:pacienteId/sala` | Flow del Paciente (demo link) |
-| `/interconsulta` | Nueva Interconsulta |
-| `/registro` | Registro Móvil (placeholder) |
-| `/regulacion` | Regulación Clínica (placeholder) |
-| `/print/:pacienteId` | Vista de Impresión |
+| `/paciente/:id` | Detalle de paciente con episodios y consentimiento |
+| `/paciente/:pacienteId/sala` | Flow del paciente/cuidador (demostración) |
+| `/print/:pacienteId` | Resumen printable del encuentro |
+| `/interconsulta` | Solicitud de interconsulta entre profesionales |
 
 ## Tecnologías
 
 - **Vite** - Build tool y servidor de desarrollo
 - **React 18** - Librería de componentes
-- **TypeScript** - Tipado estático
+- **TypeScript 5** - Tipado estático
 - **React Router 6** - Navegación
-- **CSS Variables** - Theming mobile-first
+- **CSS Variables** - Theming mobile-first con soporte dark mode
 - **PWA Ready** - Manifest para instalación
 
 ## Ejecutar
@@ -83,34 +79,21 @@ npm run preview
 ## Datos Mockeados
 
 Todo el sistema usa datos locales simulados:
-- 8 pacientes con episodios HODOM, localizaciones geográficas y estados de board
-- 3 profesionales
-- 3 unidades móviles (urbana, periurbana, rural) con métricas operacionales
-- Sesiones de teleatención en diferentes estados
-- Alertas del sistema
-- Consentimientos en diferentes estados
-- 8 localidades de la región de Ñuble con coordenadas
+
+- **8 pacientes** con episodios HODOM, localizaciones geográficas y estados de board
+- **3 profesionales** con roles: médico, enfermera, regulador
+- **3 unidades móviles** (urbana, periurbana, rural) con métricas operacionales
+- **Solicitudes de ingreso** con criterios clínicos y administrativos
+- **Solicitudes de alta** con resúmenes clínicos y controles pendientes
+- **Items de briefing** matinal agrupados por prioridad
+- **Escalamientos** con niveles 1-4 y estados de resolución
+- **Recursos** incluyendo equipos médicos, insumos, medicamentos, vehículos
+- **Indicadores** de actividad, calidad, tiempo y satisfacción
+- **Protocolos** clínicos de ingreso, telecontrol, alta y emergencia
 
 Los datos son estáticos y no persisten entre recargas.
 
-## Contexto HODOM OS
-
-Este módulo forma parte de un ecosistema más amplio que incluye:
-- Panel General
-- Registro Móvil
-- Regulación Clínica
-- Georreferenciación
-- Alta/Contrarreferencia
-- Telecontrol (este módulo)
-
-El diseño sigue los principios de:
-- Reducción de carga cognitiva
-- Mobile-first
-- Operaciones simples y breves
-- Imprimible cuando necesario
-- Contextohospitalario chileno real (RUT, episodios HODOM, etc.)
-
-## Funcionalidades Operacionales
+## Características Operacionales
 
 ### Census Board (Kanban)
 - Vista de tablero Kanban con columnas: Ingreso Pendiente, Hospitalizados Estables, En Alerta, Telecontrol Hoy, Alta Probable
@@ -123,7 +106,15 @@ El diseño sigue los principios de:
 - Drag & drop de pacientes a vehículos
 - Métricas operacionales por ruta: visitas estimadas, km, duración, carga de urgencia
 - Vista de mapa SVG con georreferenciación simulada
-- Localidades: San Carlos, San Nicolás, Ñiquén, San Gregorio, Cachapoal, San Fabián, Coihueco, Bulnes
+- Radio de cobertura: 20km / 45 min desde hospital base
+
+### Telecontrol
+- Sesiones de videollamada simuladas
+- Indicador de calidad de red (con degrado visual)
+- Timer de sesión
+- Chat en tiempo real
+- Notas clínicas durante la sesión
+- Registro clínico post-sesión
 
 ### Command Center Dashboard
 - Vista unificada de estado operativo
@@ -131,6 +122,29 @@ El diseño sigue los principios de:
 - Estado de rutas y asignación de pacientes
 - Pacientes en alerta críticos
 - Quick actions para acceso rápido
+
+### Briefing Matinal
+- Resumen del día con estadísticas clave
+- Alertaspriorizadas por urgencia
+- Cambios de turno y personal
+- Recordatorios y información operativa
+
+## Contexto HODOM OS
+
+HODOM (Hospital Digital Domiciliario) es una extensión del hospital hacia el domicilio del paciente. El sistema está diseñado para:
+
+- **20 cupos** disponibles para hospitalización domiciliaria
+- Cobertura de **20km / 45 minutos** desde el hospital base
+- **3 macrozonas**: Urbana, Periurbana y Rural
+- Equipos de **cuarto turno** (turno noche) para cobertura extendida
+- Integración con **SAMU**, **KTM** (equipo de respuesta rápida), y **Fono** (call center)
+
+El diseño sigue los principios de:
+- Reducción de carga cognitiva
+- Mobile-first con demo desktop strong
+- Operaciones simples y breves
+- Imprimible cuando necesario
+- Contexto hospitalario chileno real (RUT, episodios HODOM, etc.)
 
 ## Limitaciones del Demo
 
@@ -140,6 +154,7 @@ El diseño sigue los principios de:
 - No hay autenticación real
 - No cumple con requisitos regulatorios reales
 - Mapa SVG es demostrativo, no usa API de mapas externa
+- Pacientes y datos son ficticios
 
 ## Licencia
 
