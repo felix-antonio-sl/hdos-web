@@ -1,5 +1,6 @@
+name: hdos-web
 services:
-  hdos-web:
+  app:
     build: .
     container_name: hdos-web
     restart: unless-stopped
